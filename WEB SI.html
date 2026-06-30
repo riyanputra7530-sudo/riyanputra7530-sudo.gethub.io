@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Riyan AC - Jasa Service AC Profesional </title>
+<meta name="description" content="Jasa service AC, cuci AC, isi freon, bongkar pasang profesional di Jakarta Barat dan sekitarnya. Harga terjangkau, bergaransi.">
+
+<!-- Ikon Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+:root{
+    --utama:#0077cc;
+    --utama-gelap:#005fa3;
+    --hijau-wa:#25d366;
+    --hijau-wa-gelap:#1ebe5b;
+    --abu:#f5f7fa;
+    --bayangan:0 4px 12px rgba(0,0,0,0.08);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--abu);
+    color:#222;
+    line-height:1.7;
+}
+
+/* Batas lebar konten agar rapi */
+.container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+}
+
+/* Header menempel */
+header{
+    background:var(--utama);
+    color:white;
+    padding:15px 0;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:var(--bayangan);
+}
+
+header .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    display:block;
+    transition:all .25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.aktif{
+    background:rgba(255,255,255,.15);
+    color:#ffd93d;
+}
+
+/* Halaman */
+.page{
+    display:none;
+    padding:50px 0;
+    animation:muncul .4s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes muncul{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.judul-halaman{
+    text-align:center;
+    margin-bottom:30px;
+    color:var(--utama);
+}
+
+/* Beranda */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#0077cc,#00a2e8);
+    color:white;
+    border-radius:14px;
+    margin-bottom:40px;
+}
+
+.hero h2{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.tombol{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 28px;
+    background:#ffd93d;
+    color:#004d80;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    border:none;
+    transition:all .25s ease;
+}
+
+.tombol:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 14px rgba(0,0,0,.15);
+}
+
+.keunggulan{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:20px;
+}
+
+.kotak{
+    background:white;
+    padding:22px;
+    border-radius:10px;
+    box-shadow:var(--bayangan);
+    text-align:center;
+    transition:all .25s ease;
+}
+
+.kotak:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+
+.kotak i{
+    font-size:36px;
+    color:var(--utama);
+    margin-bottom:10px;
+}
+
+/* Layanan */
+.daftar-layanan{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+/* Tabel Harga */
+.wadah-tabel{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:var(--bayangan);
+}
+
+th,td{
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:var(--utama);
+    color:white;
+}
+
+tr:hover td{
+    background:#f0f7ff;
+}
+
+/* Formulir */
+form{
+    max-width:550px;
+    margin:0 auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:var(--bayangan);
+}
+
+input,textarea{
+    width:100%;
+    padding:12px 14px;
+    margin:8px 0 16px;
+    border:1px solid #d0d7de;
+    border-radius:6px;
+    font-size:15px;
+    transition:border .2s;
+}
+
+input:focus,textarea:focus{
+    outline:none;
+    border-color:var(--utama);
+}
+
+.tombol-wa{
+    width:100%;
+    padding:13px;
+    background:var(--hijau-wa);
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all .25s ease;
+}
+
+.tombol-wa:hover{
+    background:var(--hijau-wa-gelap);
+    transform:translateY(-1px);
+}
+
+.info-kontak{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.info-kontak .kotak{
+    text-align:left;
+}
+
+.info-kontak i{
+    margin-right:8px;
+}
+
+/* Notifikasi */
+.notif{
+    position:fixed;
+    top:90px;
+    right:20px;
+    background:#16a34a;
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+    box-shadow:var(--bayangan);
+    z-index:9999;
+    display:none;
+    animation:geser .3s ease;
+}
+
+@keyframes geser{
+    from{opacity:0; transform:translateX(100%);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+/* Tombol ke atas */
+#keAtas{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:45px;
+    height:45px;
+    background:var(--utama);
+    color:white;
+    border:none;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    display:none;
+    box-shadow:var(--bayangan);
+    z-index:999;
+}
+
+#keAtas:hover{
+    background:var(--utama-gelap);
+}
+
+/* Footer */
+footer{
+    background:var(--utama-gelap);
+    color:white;
+    padding:35px 0 15px;
+    margin-top:40px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-bottom:25px;
+}
+
+footer h4{
+    margin-bottom:12px;
+    color:#ffd93d;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    margin:4px 0;
+}
+
+footer a:hover{
+    color:#ffd93d;
+}
+
+.hak-cipta{
+    text-align:center;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.15);
+    font-size:14px;
+    opacity:.9;
+}
+</style>
+</head>
+<body>
+
+<div class="notif" id="notif">✅ Pesan disiapkan, membuka WhatsApp...</div>
+
+<header>
+    <div class="container">
+        <div class="logo"><i class="fa-solid fa-snowflake"></i> Riyan AC </div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')" class="menu" data-id="home">Home</a></li>
+                <li><a onclick="showPage('layanan')" class="menu" data-id="layanan">Layanan</a></li>
+                <li><a onclick="showPage('harga')" class="menu" data-id="harga">Harga</a></li>
+                <li><a onclick="showPage('tentang')" class="menu" data-id="tentang">Tentang</a></li>
+                <li><a onclick="showPage('testimoni')" class="menu" data-id="testimoni">Testimoni</a></li>
+                <li><a onclick="showPage('kontak')" class="menu" data-id="kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- BERANDA -->
+<section id="home" class="page active">
+    <div class="hero">
+        <h2>❄ Jasa Service AC Profesional ❄ </h2>
+        <p>Cuci AC, Isi Freon, Bongkar Pasang & Perbaikan AC Rumah / Kantor<br>Jakarta Barat & Sekitarnya — Cepat, Rapi & Bergaransi</p>
+        <a class="tombol" onclick="showPage('kontak')"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang</a>
+    </div>
+
+    <h3 class="judul-halaman">Kenapa Pilih Kami?</h3>
+    <div class="keunggulan">
+        <div class="kotak"><i class="fa-solid fa-user-tie"></i><h4>Teknisi Ahli</h4><p>Berpengalaman lebih dari 8 tahun</p></div>
+        <div class="kotak"><i class="fa-solid fa-clock"></i><h4>Tepat Waktu</h4><p>Datang sesuai jadwal kesepakatan</p></div>
+        <div class="kotak"><i class="fa-solid fa-shield-halved"></i><h4>Bergaransi</h4><p>Setiap pengerjaan ada garansi kerja</p></div>
+        <div class="kotak"><i class="fa-solid fa-tags"></i><h4>Harga Jelas</h4><p>Harga transparan tanpa biaya tersembunyi</p></div>
+    </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan" class="page">
+    <h2 class="judul-halaman">Layanan Kami</h2>
+    <div class="daftar-layanan">
+        <div class="kotak"><i class="fa-solid fa-soap"></i><h3>Cuci AC</h3><p>Bersih total sampai ke bagian dalam, AC kembali dingin maksimal & udara lebih sehat.</p></div>
+        <div class="kotak"><i class="fa-solid fa-gas-pump"></i><h3>Isi & Tambah Freon</h3><p>Melayani semua jenis freon R22, R32, R410A dengan takaran pas sesuai standar.</p></div>
+        <div class="kotak"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Bongkar Pasang</h3><p>Pemasangan baru atau pindah lokasi, dikerjakan rapi & aman tidak bocor.</p></div>
+        <div class="kotak"><i class="fa-solid fa-wrench"></i><h3>Perbaikan AC</h3><p>Perbaiki AC mati total, tidak dingin, bocor air, berisik, rusak modul dll.</p></div>
+    </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga" class="page">
+    <h2 class="judul-halaman">Daftar Harga</h2>
+    <div class="wadah-tabel">
+    <table>
+        <tr><th>Layanan</th><th>Harga (1 PK)</th><th>Keterangan</th></tr>
+        <tr><td>Cuci AC Standar</td><td>Rp 75.000</td><td>Cuci indoor + outdoor</td></tr>
+        <tr><td>Isi Freon R22 / R32</td><td>Rp 250.000</td><td>Harga sampai penuh</td></tr>
+        <tr><td>Bongkar Pasang</td><td>Rp 350.000</td><td>1 titik pasang</td></tr>
+        <tr><td>Service Perbaikan</td><td>Mulai Rp 150.000</td><td>Sesuai kerusakan</td></tr>
+    </table>
+    </div>
+    <p style="text-align:center; margin-top:12px; font-size:14px; color:#666;">*Harga dapat berubah tergantung PK & lokasi, hubungi kami untuk penawaran terbaik</p>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="page">
+    <h2 class="judul-halaman">Tentang Riyan AC</h2>
+    <div class="kotak" style="text-align:left;">
+        <p><strong>Riyan AC</strong> adalah penyedia jasa perawatan dan perbaikan AC yang beroperasi di wilayah <strong>Jakarta Barat dan sekitarnya</strong> sejak tahun 2018.</p>
+        <br>
+        <p>Kami berkomitmen memberikan pelayanan terbaik dengan tenaga teknisi yang sudah berpengalaman, bersertifikat, dan dapat dipercaya. Setiap pekerjaan selalu kami utamakan kerapian, keamanan, dan kepuasan pelanggan dengan harga yang tetap terjangkau dan transparan.</p>
+        <br>
+        <p>Visi kami: Menjadi mitra perawatan AC nomor 1 yang selalu siap melayani kapan saja Anda butuhkan.</p>
+    </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="page">
+    <h2 class="judul-halaman">Apa Kata Pelanggan Kami</h2>
+    <div class="daftar-layanan">
+        <div class="kotak"><p>"Cepat sekali datangnya, AC saya yang sudah seminggu tidak dingin sekarang dingin lagi seperti baru. Makasih!"</p><br><strong>— Bapak Andi, Kembangan</strong></div>
+        <div class="kotak"><p>"Harga sesuai di awal, tidak ada tambahan biaya aneh-aneh. Teknisinya ramah dan kerjanya rapi banget."</p><br><strong>— Ibu Sari, Cengkareng</strong></div>
+        <div class="kotak"><p>"Sudah berkali‑kali pakai jasa Riyan AC, hasilnya selalu memuaskan. Sangat direkomendasikan!"</p><br><strong>— Bapak Dedi, Palmerah</strong></div>
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="page">
+    <h2 class="judul-halaman">Hubungi Kami</h2>
+
+    <div class="info-kontak">
+        <div class="kotak"><i class="fa-brands fa-whatsapp"></i><strong>WhatsApp</strong><br><a href="https://wa.me/6289518620637" target="_blank">0895‑1862‑0637</a></div>
+        <div class="kotak"><i class="fa-solid fa-phone"></i><strong>Telepon</strong><br><a href="tel:089518620637">0895‑1862‑0637</a></div>
+        <div class="kotak"><i class="fa-solid fa-clock"></i><strong>Jam Operasional</strong><br>Senin‑Minggu 08.00‑18.00 WIB</div>
+        <div class="kotak"><i class="fa-solid fa-location-dot"></i><strong>Wilayah Layanan</strong><br>Jakarta Barat & Sekitarnya</div>
+    </div>
+
+    <form id="formKontak">
+        <label>Nama Lengkap *</label>
+        <input type="text" id="nama" required>
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Nomor HP *</label>
+        <input type="tel" id="hp" required>
+
+        <label>Alamat / Lokasi AC</label>
+        <input type="text" id="alamat" placeholder="Contoh: Jl. Meruya Ilir No.10">
+
+        <label>Pesan / Keluhan *</label>
+        <textarea id="pesan" rows="4" required placeholder="Contoh: AC 1 PK tidak dingin, mau cuci sekaligus cek freon"></textarea>
+
+        <button type="submit" class="tombol-wa"><i class="fa-brands fa-whatsapp"></i> KIRIM PESAN KE WHATSAPP</button>
+    </form>
+</section>
+
+</main>
+
+<button id="keAtas" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4><i class="fa-solid fa-snowflake"></i> Riyan AC</h4>
+                <p>Jasa perawatan & perbaikan AC profesional, cepat, rapi dan bergaransi.</p>
+            </div>
+            <div>
+                <h4>Menu Cepat</h4>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('layanan')">Layanan</a>
+                <a onclick="showPage('harga')">Daftar Harga</a>
+            </div>
+            <div>
+                <h4>Kontak Kami</h4>
+                <a href="https://wa.me/6289518620637" target="_blank"><i class="fa-brands fa-whatsapp"></i> 0895‑1862‑0637</a>
+                <p>Senin‑Minggu: 08.00‑18.00 WIB</p>
+            </div>
+        </div>
+        <div class="hak-cipta">© 2026 Aprian Saputra &nbsp;|&nbsp; NIM: 251011750139 </div>
+    </div>
+</footer>
+
+<script>
+// ✅ NOMOR SUDAH DIGANTI: 0895‑1862‑0637
+const NOMOR_WA = '6289518620637';
+
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    
+    // Tanda menu aktif
+    document.querySelectorAll('.menu').forEach(m => {
+        m.classList.remove('aktif');
+        if(m.dataset.id === id) m.classList.add('aktif');
+    });
+    
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Kirim ke WA
+document.getElementById('formKontak').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const hp = document.getElementById('hp').value.trim();
+    const alamat = document.getElementById('alamat').value.trim();
+    const pesan = document.getElementById('pesan').value.trim();
+
+    const isi = 
+`Halo Riyan AC 🙋‍♂️
+
+Saya ingin memesan jasa:
+👤 Nama : ${nama}
+📧 Email: ${email || '-'}
+📱 HP   : ${hp}
+📍 Alamat: ${alamat || '-'}
+
+📝 Pesan:
+${pesan}
+
+Terima kasih.`;
+
+    const link = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(isi)}`;
+    
+    // Muncul notifikasi
+    const notif = document.getElementById('notif');
+    notif.style.display='block';
+    setTimeout(()=> notif.style.display='none', 2800);
+
+    setTimeout(()=> window.open(link,'_blank'), 600);
+    this.reset();
+});
+
+// Tombol ke atas
+const tombolAtas = document.getElementById('keAtas');
+window.onscroll = () => tombolAtas.style.display = window.scrollY > 300 ? 'block' : 'none';
+
+// Tandai menu aktif saat pertama buka
+document.querySelector('.menu[data-id="home"]').classList.add('aktif');
+</script>
+
+</body>
+</html>

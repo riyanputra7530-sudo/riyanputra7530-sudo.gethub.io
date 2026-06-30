@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Air Service</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+}
+
+header{
+    background:#0077cc;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    margin-top:15px;
+}
+
+nav ul li{
+    margin:0 15px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+.page{
+    display:none;
+    padding:40px;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+table th,
+table td{
+    border:1px solid #ccc;
+    padding:12px;
+    text-align:center;
+}
+
+table th{
+    background:#0077cc;
+    color:white;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+form button{
+    width:100%;
+    padding:10px;
+    background:#0077cc;
+    color:white;
+    border:none;
+}
+
+footer{
+    background:#0077cc;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>❄ Cool Air Service</h1>
+
+<nav>
+<ul>
+<li><a onclick="showPage('home')">Home</a></li>
+<li><a onclick="showPage('layanan')">Layanan</a></li>
+<li><a onclick="showPage('harga')">Harga</a></li>
+<li><a onclick="showPage('tentang')">Tentang</a></li>
+<li><a onclick="showPage('kontak')">Kontak</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section id="home" class="page active">
+
+<div class="hero">
+<h2>Jasa Service AC Profesional</h2>
+
+<p>
+Melayani cuci AC, isi freon, bongkar pasang,
+dan perbaikan AC rumah maupun kantor.
+</p>
+
+</div>
+
+</section>
+
+<section id="layanan" class="page">
+
+<h2>Layanan Kami</h2>
+
+<div class="card">
+<h3>Cuci AC</h3>
+<p>Membersihkan AC agar kembali dingin dan bersih.</p>
+</div>
+
+<div class="card">
+<h3>Isi Freon</h3>
+<p>Pengisian freon untuk semua jenis AC.</p>
+</div>
+
+<div class="card">
+<h3>Bongkar Pasang</h3>
+<p>Pemasangan dan pemindahan AC dengan aman.</p>
+</div>
+
+<div class="card">
+<h3>Perbaikan AC</h3>
+<p>Service AC mati, bocor, tidak dingin dan lainnya.</p>
+</div>
+
+</section>
+
+<section id="harga" class="page">
+
+<h2>Daftar Harga</h2>
+
+<table>
+
+<tr>
+<th>Layanan</th>
+<th>Harga</th>
+</tr>
+
+<tr>
+<td>Cuci AC</td>
+<td>Rp75.000</td>
+</tr>
+
+<tr>
+<td>Isi Freon</td>
+<td>Rp250.000</td>
+</tr>
+
+<tr>
+<td>Bongkar Pasang AC</td>
+<td>Rp350.000</td>
+</tr>
+
+<tr>
+<td>Service AC</td>
+<td>Mulai Rp150.000</td>
+</tr>
+
+</table>
+
+</section>
+
+<section id="tentang" class="page">
+
+<h2>Tentang Kami</h2>
+
+<p>
+Cool Air Service merupakan jasa perawatan dan perbaikan AC
+yang memberikan pelayanan cepat, profesional, dan harga terjangkau.
+</p>
+
+</section>
+
+<section id="kontak" class="page">
+
+<h2>Kontak Kami</h2>
+
+<form>
+
+<input type="text" placeholder="Nama">
+
+<input type="email" placeholder="Email">
+
+<input type="text" placeholder="Nomor HP">
+
+<textarea rows="5" placeholder="Pesan"></textarea>
+
+<button type="submit">Kirim</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<p>&copy; 2026 Cool Air Service</p>
+
+</footer>
+
+<script>
+
+function showPage(id){
+
+const pages=document.querySelectorAll(".page");
+
+pages.forEach(function(page){
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
